@@ -1,2 +1,10 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve exact binary bytes on all downloadable installers (especially hybrid .run archives!)
+*.exe binary
+*.zip binary
+*.run binary
+*.deb binary
+*.dmg binary
+*.AppImage binary
+*.png binary
+*.otf binary
+*.ttf binary

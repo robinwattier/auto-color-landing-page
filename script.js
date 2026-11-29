@@ -303,25 +303,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4500);
   }
 
-  const platformButtons = document.querySelectorAll('.panel-night .platform-btn[data-platform]');
-  platformButtons.forEach(btn => {
-    btn.addEventListener('click', async (e) => {
-      const platform = btn.getAttribute('data-platform');
-      const href = btn.getAttribute('href');
+  const allPlatformBtns = document.querySelectorAll('.platform-btn[data-platform]');
+  const nightPlatformBtns = document.querySelectorAll('.panel-night .platform-btn[data-platform]');
 
-      // Check if file is available via HTTP HEAD (skip on file: protocol)
-      if (href && href !== '#' && location.protocol !== 'file:') {
-        try {
-          const res = await fetch(href, { method: 'HEAD' });
-          if (res.ok) return; // File exists, allow default download
-        } catch (_) {
-          // File not accessible or missing
-        }
+  // Auto-highlight visitor's OS on load
+  const ua = navigator.userAgent.toLowerCase();
+  const detectedOs = ua.includes('mac') ? 'macos' : ua.includes('linux') ? 'linux' : 'windows';
+  allPlatformBtns.forEach(b => {
+    b.classList.toggle('platform-btn--active', b.getAttribute('data-platform') === detectedOs);
+  });
+
+  const platformHints = {
+    windows: "Téléchargement Windows lancé (OtoColor-Windows-Setup.exe) — double-cliquez pour installer en local !",
+    macos: "Téléchargement macOS lancé (OtoColor-macOS-App.zip) — dézippez et faites Clic droit → Ouvrir sur Auto-Color Agent.app !",
+    linux: "Téléchargement Linux lancé (OtoColor-Linux-Installer.run) — lancez : chmod +x OtoColor-Linux-Installer.run && ./OtoColor-Linux-Installer.run"
+  };
+
+  nightPlatformBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const platform = btn.getAttribute('data-platform') || 'windows';
+      const href = btn.getAttribute('href');
+      allPlatformBtns.forEach(b => {
+        b.classList.toggle('platform-btn--active', b.getAttribute('data-platform') === platform);
+      });
+
+      if (!href || href === '#') {
+        e.preventDefault();
+        showToast('Lien de téléchargement temporairement indisponible.');
+        return;
       }
 
-      e.preventDefault();
-      const platformLabel = platform === 'macos' ? 'macOS' : 'Linux';
-      showToast(`Le build pour ${platformLabel} est en cours de préparation. La version Windows (.exe) est disponible dès maintenant !`);
+      showToast(platformHints[platform] || 'Téléchargement lancé !');
     });
   });
 
