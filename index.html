@@ -21,7 +21,7 @@
 
 <body>
   <!-- ── INTERACTIVE BACKGROUND COMPARISON ── -->
-  <div class="bg-comparison" id="bgComparison" style="--slider-pos: 50%;" aria-hidden="true">
+  <div class="bg-comparison" id="bgComparison" aria-hidden="true">
     <!-- Final Color Layer (Background) -->
     <div class="compare-layer color-layer">
       <img src="Gemini_Generated_Image_zdimuszdimuszdim.png" alt="" class="hero-bg-img" loading="eager">
@@ -60,18 +60,7 @@
   </header>
 
   <!-- ── SKIP LINK (Accessibility) ── -->
-  <a class="skip-link" href="#main-content" style="
-    position: absolute;
-    top: -999px;
-    left: 0;
-    background: var(--color-primary);
-    color: #fff;
-    padding: 8px 16px;
-    z-index: 9999;
-    border-radius: 0 0 8px 0;
-    font-weight: 600;
-    text-decoration: none;
-  " onfocus="this.style.top='0'" onblur="this.style.top='-999px'">Aller au contenu principal</a>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
   <main id="main-content">
     <!-- ── HERO SPLIT-SCREEN ── -->
@@ -216,15 +205,15 @@
                     <div class="sidebar-label">Palettes</div>
                     <div class="palette-list">
                       <div class="swatch-item">
-                        <span class="swatch" style="background: var(--color-primary)" aria-hidden="true"></span>
+                        <span class="swatch swatch--primary" aria-hidden="true"></span>
                         #Veste
                       </div>
                       <div class="swatch-item">
-                        <span class="swatch" style="background: var(--color-emerald)" aria-hidden="true"></span>
+                        <span class="swatch swatch--emerald" aria-hidden="true"></span>
                         #Peau
                       </div>
                       <div class="swatch-item">
-                        <span class="swatch" style="background: var(--color-amber)" aria-hidden="true"></span>
+                        <span class="swatch swatch--amber" aria-hidden="true"></span>
                         #Pantalon
                       </div>
                       <button class="swatch-add" aria-label="Ajouter une couleur">+</button>

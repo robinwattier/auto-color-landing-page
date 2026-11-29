@@ -215,6 +215,7 @@ main {
 
 /* ─── BACKGROUND COMPARISON ─── */
 .bg-comparison {
+  --slider-pos: 50%;
   position: fixed;
   inset: 0;
   z-index: var(--z-bg);
@@ -707,6 +708,27 @@ main {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.swatch--primary { background: var(--color-primary); }
+.swatch--emerald { background: var(--color-emerald); }
+.swatch--amber   { background: var(--color-amber); }
+
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 0;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 9999;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
 }
 
 .swatch {
