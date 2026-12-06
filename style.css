@@ -79,7 +79,9 @@
 }
 
 /* ─── RESET ─── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -111,7 +113,11 @@ body {
   padding: 0 var(--gutter);
 }
 
-header, main, footer { width: 100%; }
+header,
+main,
+footer {
+  width: 100%;
+}
 
 main {
   flex: 1;
@@ -244,14 +250,27 @@ main {
 }
 
 @keyframes cinematicDrift {
-  0%   { transform: scale(1.05) translate(-1%, -1%); }
-  50%  { transform: scale(1.05) translate(1%, 1%); }
-  100% { transform: scale(1.05) translate(-1%, -1%); }
+  0% {
+    transform: scale(1.05) translate(-1%, -1%);
+  }
+
+  50% {
+    transform: scale(1.05) translate(1%, 1%);
+  }
+
+  100% {
+    transform: scale(1.05) translate(-1%, -1%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg-img { animation: none; }
-  .scan-line    { animation: none !important; }
+  .hero-bg-img {
+    animation: none;
+  }
+
+  .scan-line {
+    animation: none !important;
+  }
 }
 
 .color-layer {
@@ -309,7 +328,8 @@ main {
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow: visible; /* allow proper scroll */
+  overflow: visible;
+  /* allow proper scroll */
   /* Tight padding for single-screen fit */
   padding-top: calc(var(--header-height) + var(--space-4));
   padding-bottom: calc(48px + var(--space-4));
@@ -365,14 +385,16 @@ main {
 
 /* Base Night Layer — sits in flow (relative) */
 .panel-night {
-  position: relative;       /* MUST stay in flow */
+  position: relative;
+  /* MUST stay in flow */
   background: rgba(0, 0, 0, 0.75);
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
   z-index: 1;
-  pointer-events: auto;     /* Allow clicks through night layer */
+  pointer-events: auto;
+  /* Allow clicks through night layer */
 }
 
 .panel-night .hero-title--accent {
@@ -425,7 +447,8 @@ main {
   /* Fluid: 2rem on 375px → 4.5rem on 1440px */
   font-size: clamp(2rem, 6vw, 4.5rem);
   font-weight: 800;
-  line-height: 0.85;          /* tighter for single screen */
+  line-height: 0.85;
+  /* tighter for single screen */
   letter-spacing: -0.04em;
   margin: 0;
   text-transform: uppercase;
@@ -497,7 +520,8 @@ main {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
-  touch-action: manipulation;   /* Eliminate 300ms tap delay */
+  touch-action: manipulation;
+  /* Eliminate 300ms tap delay */
 }
 
 .platform-btn:hover,
@@ -572,7 +596,9 @@ main {
 .demo-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
 }
@@ -587,7 +613,11 @@ main {
   justify-content: space-between;
 }
 
-.header-dots { display: flex; gap: 6px; }
+.header-dots {
+  display: flex;
+  gap: 6px;
+}
+
 .header-dots span {
   width: 10px;
   height: 10px;
@@ -631,7 +661,8 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 0; /* Prevent flex overflow */
+  min-width: 0;
+  /* Prevent flex overflow */
 }
 
 .canvas-mesh {
@@ -646,7 +677,10 @@ main {
 
 .scan-line {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 2px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
   background: var(--color-emerald);
   box-shadow: 0 0 15px var(--color-emerald);
   z-index: 10;
@@ -655,13 +689,20 @@ main {
 }
 
 @keyframes scan {
-  0%   { top: 0%; }
-  100% { top: 100%; }
+  0% {
+    top: 0%;
+  }
+
+  100% {
+    top: 100%;
+  }
 }
 
 .overlay-info {
   position: absolute;
-  bottom: 0; left: 0; right: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
   padding: var(--space-4);
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
   color: var(--color-text-dim);
@@ -707,9 +748,17 @@ main {
   text-overflow: ellipsis;
 }
 
-.swatch--primary { background: var(--color-primary); }
-.swatch--emerald { background: var(--color-emerald); }
-.swatch--amber   { background: var(--color-amber); }
+.swatch--primary {
+  background: var(--color-primary);
+}
+
+.swatch--emerald {
+  background: var(--color-emerald);
+}
+
+.swatch--amber {
+  background: var(--color-amber);
+}
 
 .skip-link {
   position: absolute;
@@ -907,9 +956,20 @@ main {
 }
 
 @keyframes pulse {
-  0%   { transform: scale(1); opacity: 1; }
-  50%  { transform: scale(1.5); opacity: 0.5; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 /* ─── NAV CTA ─── */
@@ -927,7 +987,9 @@ main {
   touch-action: manipulation;
 }
 
-.nav-link--cta:hover { border-color: var(--color-primary); }
+.nav-link--cta:hover {
+  border-color: var(--color-primary);
+}
 
 /* ─── FOCUS STYLES (Accessibility) ─── */
 :focus-visible {
@@ -963,7 +1025,8 @@ main {
 .btn-eyes {
   position: absolute;
   top: -50px;
-  left: 0; right: 0;
+  left: 0;
+  right: 0;
   height: 50px;
   display: flex;
   justify-content: center;
@@ -971,7 +1034,9 @@ main {
   transition: top 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 
-.creepy-btn:hover .btn-eyes { top: -25px; }
+.creepy-btn:hover .btn-eyes {
+  top: -25px;
+}
 
 .eye {
   width: 28px;
@@ -1001,9 +1066,11 @@ main {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--color-surface-1);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-border-bright);
   border-radius: 99px;
@@ -1155,12 +1222,27 @@ main {
 
 /* ─── PRINT ─── */
 @media print {
+
   .bg-comparison,
   .compare-divider,
   .scan-line,
-  .btn-start-demo { display: none; }
+  .btn-start-demo {
+    display: none;
+  }
 
-  body { overflow: visible; background: white; color: black; }
-  .panel-night { background: white; border: 1px solid #ccc; }
-  .hero-title, .hero-description { color: black; }
+  body {
+    overflow: visible;
+    background: white;
+    color: black;
+  }
+
+  .panel-night {
+    background: white;
+    border: 1px solid #ccc;
+  }
+
+  .hero-title,
+  .hero-description {
+    color: black;
+  }
 }
