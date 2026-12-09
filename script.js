@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const platformHints = {
     windows: "Téléchargement Windows lancé (OtoColor-Windows-Setup.exe) — double-cliquez pour installer en local !",
-    macos: "Téléchargement macOS lancé (OtoColor-macOS-App.zip) — dézippez et faites Clic droit → Ouvrir sur Auto-Color Agent.app !",
+    macos: "Téléchargement macOS lancé (OtoColor-macOS-App.zip) — glissez dans Applications. Si bloqué par macOS : cliquez Terminé, puis Réglages Système → Confidentialité et sécurité → Ouvrir quand même (ou `xattr -cr \"/Applications/Auto-Color Agent.app\"`).",
     linux: "Téléchargement Linux lancé (OtoColor-Linux-Installer.run) — lancez : chmod +x OtoColor-Linux-Installer.run && ./OtoColor-Linux-Installer.run"
   };
 
